@@ -1,8 +1,8 @@
 {
     "_description": "Temperature and Humidity Sensor",
-    "_comment": "Telink (TLSR8656) variant of the SNZB-02P; reporting values from zigbee-herdsman-converters",
+    "_comment": "Telink (TLSR8656) variant of the SNZB-02P; reporting values from zigbee-herdsman-converters. Param: fc11 0x2003 / 0x2004 offsets in degC / %RH, -50..+50, 0.1 steps (SONOFF_HUMI_CALIBRATION and negative/decimal values need plugin PRs #2368, #2369)",
     "_source": "Keybase user report, 2026-11-30",
-    "_version": "1.0",
+    "_version": "1.1",
     "Ep": {
         "01": {
             "0000": "",
@@ -34,5 +34,7 @@
     "BatteryDevice": 1,
     "BatteryPercentageConverter": 2,
     "Param": {
+        "SONOFF_TEMP_CALIBRATION": 0,
+        "SONOFF_HUMI_CALIBRATION": 0
     }
 }
