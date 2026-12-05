@@ -2,7 +2,7 @@
     "_description": "DIN Rail Circuit Breaker 63A with Over Current Protection and Power Monitoring",
     "_blakadder": "https://zigbee.blakadder.com/Tongou_TO-Q-SY2-JZT.html",
     "_comment": "Din rail switch with power monitoring and threshold settings",
-    "_version": "1.0",
+    "_version": "1.1",
     "Identifier": [
         [ "TS011F", "_TZ3000_cayepv1a" ],
         [ "TS011F", "_TZ3000_lepzuhto" ],
@@ -11,7 +11,9 @@
         [ "TS011F", "_TZ3000_303avxxt" ],
         [ "TS011F", "_TZ3000_ibefeicf" ],
         [ "TS011F", "_TZ3000_zv6x8bt2" ],
-        [ "TS011F", "_TZ3000_zjchz7pd" ]
+        [ "TS011F", "_TZ3000_zjchz7pd" ],
+        [ "TS011F", "_TZ3000_yi0n4xfd" ],
+        [ "TS011F", "_TZ3000_3o7r0mno" ]
     ],
     "Ep": {
         "01": {
