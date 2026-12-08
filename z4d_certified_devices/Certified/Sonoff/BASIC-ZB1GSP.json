@@ -1,7 +1,7 @@
 {
     "_source": "https://easydomoticz.com/forum/viewtopic.php?t=14835",
     "_blakadder": "",
-    "_comment": "SONOFF BASIC-ZB1GSP smart switch with power monitoring. Measurements come from the eWeLink cluster fc11 (as in zigbee-herdsman-converters), not from 0b04",
+    "_comment": "SONOFF BASIC-ZB1GSP smart switch with power monitoring. Measurements come from the eWeLink cluster fc11 (as in zigbee-herdsman-converters), not from 0b04. fc11/0010 faultCode drives the Alarm widget: reported on its own when the overload protection trips (06020004 -> Critical) and when the relay is switched back On (06020000 -> No Alert), seen on a real plug 2026-12-04; bit 0x0004 = overload as in zigbee-herdsman-converters MINI-ZB1GSP, but the type byte is 0x06 here, not 0x07",
     "_version": "1.0",
     "Ep": {
         "01": {
@@ -18,6 +18,7 @@
             "0b05": "",
             "fc57": "",
             "fc11": { "Attributes": {
+                "0010": { "Enabled": true, "Name": "faultCode", "DataType": "23", "EvalExp": "(('04' if (value & 0x0004) else '00') if ((value >> 16) & 0xFF) == 0x02 else None)", "UpdDomoDeviceWithCluster": "0009", "ActionList": [ "check_store_raw_value", "upd_domo_device" ] },
                 "7004": { "Enabled": true, "Name": "acCurrentCurrentValue", "DataType": "23", "EvalExp": "(value / 1000)", "UpdDomoDeviceWithCluster": "0b04", "UpdDomoDeviceWithAttribute": "0508", "ActionList": [ "check_store_value", "upd_domo_device" ] },
                 "7005": { "Enabled": true, "Name": "acCurrentVoltageValue", "DataType": "23", "EvalExp": "(value / 1000)", "UpdDomoDeviceWithCluster": "0001", "ActionList": [ "check_store_value", "upd_domo_device" ] },
                 "7006": { "Enabled": true, "Name": "acCurrentPowerValue", "DataType": "23", "EvalExp": "((value - 4294967296 if value > 2147483647 else value) / 1000)", "UpdDomoDeviceWithCluster": "0702", "UpdDomoDeviceWithAttribute": "050f", "ActionList": [ "check_store_value", "upd_domo_device" ] },
@@ -27,7 +28,7 @@
                 "701e": { "Enabled": true, "Name": "totalEnergyConsumption", "DataType": "23", "ActionList": [ "check_store_value" ] } } },
             "000a": "",
             "0019": "",
-            "Type": "Switch/Power/Meter/Ampere/Voltage"
+            "Type": "Switch/Power/Meter/Ampere/Voltage/Alarm"
         },
         "f2": {
             "0021": "",
@@ -48,7 +49,7 @@
         "0000": [ "0000", "0001", "0002", "0003", "0004", "0005", "0006", "0007", "4000" ],
         "0006": [ "0000", "4003" ],
         "0702": [ "0000", "0300", "0301", "0302", "0303", "0306" ],
-        "fc11": [ "7004", "7005", "7006", "7009", "700a", "700b", "701e" ]
+        "fc11": [ "0010", "7004", "7005", "7006", "7009", "700a", "700b", "701e" ]
     },
     "InstantPowerCluster": "fc11",
     "InstantPowerAttribute": "7006",
