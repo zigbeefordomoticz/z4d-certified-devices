@@ -2,7 +2,7 @@
     "_description": "Zigbee thermostat panel (heating only: Off / Auto / Heat)",
     "_source": "https://github.com/zigbeefordomoticz/z4d-certified-devices/issues/201",
     "_blakadder": "https://zigbee.blakadder.com/Sonoff_TP-WGZBA.html",
-    "_comment": "Cluster list from the reporter's device (issue #201, z4d-zdevice-raw.json, firmware of 2026-11). Standard thermostat 0x0201 (ControlSequenceOfOperation 001b = 2, heating only) plus the eWeLink cluster fc11 (attribute ids and types as in zigbee-herdsman-converters TP-WGZBA). HeatingSwitch (Off/Heat on 001c) instead of ThermoMode: Domoticz drives the setpoint, the device's own weekly schedule (Auto) is not offered, and the generic ThermoMode report mapping showed Heat as Cool up to plugin 9.1.011.",
+    "_comment": "Cluster list from the reporter's device (issue #201, z4d-zdevice-raw.json, firmware of 2026-11). Standard thermostat 0x0201 (ControlSequenceOfOperation 001b = 2, heating only) plus the eWeLink cluster fc11 (attribute ids and types as in zigbee-herdsman-converters TP-WGZBA). HeatingSwitch (Off/Heat on 001c) instead of ThermoMode: Domoticz drives the setpoint, the device's own weekly schedule (Auto) is not offered, and the generic ThermoMode report mapping showed Heat as Cool up to plugin 9.1.011. SONOFF_TPWGZBA_* Params need Domoticz-Zigbee #2381 (older plugins ignore them): relay / dry contact 0 = normally open, 1 = normally closed (fc11 6028); calibration in °C, -10..10 (0201 0010); radar 0/1 (fc11 6035); radar sensitivity 0 low / 1 medium / 2 high (fc11 6020). Radar defaults are a guess, no factory value upstream. The plugin re-applies every Param at each start: change them from Domoticz, not on the panel.",
     "_version": "1.0",
     "Ep": {
         "01": {
@@ -45,6 +45,11 @@
     },
     "Param": {
         "SonOffTRVChildLock": 0,
-        "SonOffTRVWindowDectection": 0
+        "SonOffTRVWindowDectection": 0,
+        "SONOFF_TPWGZBA_RELAY_OUTPUT": 0,
+        "SONOFF_TPWGZBA_DRY_CONTACT_OUTPUT": 0,
+        "SONOFF_TPWGZBA_TEMP_CALIBRATION": 0,
+        "SONOFF_TPWGZBA_RADAR": 1,
+        "SONOFF_TPWGZBA_RADAR_SENSITIVITY": 1
     }
 }
