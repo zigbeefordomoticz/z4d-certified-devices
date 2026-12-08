@@ -1,0 +1,53 @@
+{
+    "_description": "Orb 4-in-1 Smart Scene Button",
+    "_comment": "The 4 buttons are endpoints 01-04; every press is an attribute report on the Sonoff manufacturer cluster fc12, attribute 0000 (uint8): 1=single, 2=double, 3=long, 4=triple. DecodedValueList remaps the raw value onto the Button_4 levels (needs plugin 9.1.008): 1->Click, 2->Double Click, 4->Triple Click, 3->Long Click. fc12/0000 is deliberately NOT in ReadAttributes: a read response goes through the same path as a report and would replay the last press as a phantom button event.",
+    "_source": "https://github.com/zigbeefordomoticz/z4d-certified-devices/issues/174",
+    "_version": "1.0",
+    "MinPluginVersion": "9.1.008",
+    "Ep": {
+        "01": {
+            "0000": "",
+            "0001": "",
+            "0003": "",
+            "0020": "",
+            "0019": "",
+            "fc12": { "Attributes": {
+                "0000": { "Name": "KeyActionEvent", "DataType": "20", "DecodedValueList": { "1": 1, "2": 2, "4": 3, "3": 4 }, "UpdDomoDeviceWithCluster": "0006", "ActionList": [ "check_store_value", "upd_domo_device" ] }}
+            },
+            "Type": "Button_4"
+        },
+        "02": {
+            "0000": "",
+            "fc12": { "Attributes": {
+                "0000": { "Name": "KeyActionEvent", "DataType": "20", "DecodedValueList": { "1": 1, "2": 2, "4": 3, "3": 4 }, "UpdDomoDeviceWithCluster": "0006", "ActionList": [ "check_store_value", "upd_domo_device" ] }}
+            },
+            "Type": "Button_4"
+        },
+        "03": {
+            "0000": "",
+            "fc12": { "Attributes": {
+                "0000": { "Name": "KeyActionEvent", "DataType": "20", "DecodedValueList": { "1": 1, "2": 2, "4": 3, "3": 4 }, "UpdDomoDeviceWithCluster": "0006", "ActionList": [ "check_store_value", "upd_domo_device" ] }}
+            },
+            "Type": "Button_4"
+        },
+        "04": {
+            "0000": "",
+            "fc12": { "Attributes": {
+                "0000": { "Name": "KeyActionEvent", "DataType": "20", "DecodedValueList": { "1": 1, "2": 2, "4": 3, "3": 4 }, "UpdDomoDeviceWithCluster": "0006", "ActionList": [ "check_store_value", "upd_domo_device" ] }}
+            },
+            "Type": "Button_4"
+        }
+    },
+    "Type": "",
+    "ClusterToBind": [ "0001", "0020", "fc12" ],
+    "ConfigureReporting": {
+        "0001": { "Attributes": { "0021": { "Change": "02", "DataType": "20", "MaxInterval": "06cc", "MinInterval": "0654", "TimeOut": "0000" } } }
+    },
+    "ReadAttributesEp": [ "01" ],
+    "ReadAttributes": {
+        "0000": [ "0000", "0004", "0005", "0006", "0007" ],
+        "0001": [ "0020", "0021" ]
+    },
+    "BatteryDevice": 1,
+    "BatteryPercentageConverter": 2
+}
