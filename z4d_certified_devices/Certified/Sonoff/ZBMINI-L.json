@@ -1,12 +1,11 @@
 {
 	"_description": "Mini Relay No Neutral",
 	"_blakadder": "https://zigbee.blakadder.com/Sonoff_ZBMINI-L.html",
-	"_comment": "Sonoff Basic ZBR3",
-	"_version": "1.0",
+	"_comment": "Sonoff ZBMINI-L No Neutral Relay Module (end device)",
+	"_version": "1.1",
 	"Ep": {
 		"01": {
 			"0000": "",
-			"0001": "",
 			"0003": "",
 			"0004": "",
 			"0005": "",
@@ -23,7 +22,9 @@
 	"ClusterToBind": [
 		"0006"
 	],
-	"ConfigureReporting": {},
+	"ConfigureReporting": {
+		"0006": { "Attributes": { "0000": { "DataType": "10", "MinInterval": "0001", "MaxInterval": "012C", "TimeOut": "0000", "Change": "01" } } }
+	},
 	"ReadAttributes": {
 		"0000": [ "0000", "0001", "0002", "0003", "0004", "0005", "0006", "0007", "4000" ],
 		"0006": [ "0000" ]
