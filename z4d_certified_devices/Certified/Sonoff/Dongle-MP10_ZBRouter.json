@@ -1,0 +1,12 @@
+{
+    "_comment": "Sonoff Dongle Max CC2674P10 with router firmware. Endpoints not confirmed on a device: Ep left empty so the plugin keeps every endpoint the router reports",
+    "_version": "1.0",
+    "Ep": {},
+    "CreateWidgetDomoticz": false,
+    "Type": "",
+    "ClusterToBind": [ ],
+    "ConfigureReporting": {},
+    "ReadAttributes": {
+        "0000": [ "0004", "0005" ]
+    }
+}
