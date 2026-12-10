@@ -1,0 +1,18 @@
+{
+    "_comment": "Sonoff Dongle Plus CC2674P10 with router firmware",
+    "_version": "1.0",
+    "Ep": {
+        "08": {
+            "0000": "",
+            "0003": "",
+            "Type": ""
+        }
+    },
+    "CreateWidgetDomoticz": false,
+    "Type": "",
+    "ClusterToBind": [ ],
+    "ConfigureReporting": {},
+    "ReadAttributes": {
+        "0000": [ "0004", "0005" ]
+    }
+}
