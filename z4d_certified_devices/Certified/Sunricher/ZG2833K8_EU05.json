@@ -1,0 +1,90 @@
+{
+    "_description": "Battery wall switch, on/off and dimming (SR-ZG9001NK2-DIM, SR-ZG9001K8-DIM, SR-ZG9001NK8-DIM)",
+    "_blakadder": "https://zigbee.blakadder.com/Sunricher_SR-ZG9001K8-DIM.html",
+    "_comment": "Same model id for the 1-zone (NK2) and 4-zone (K8/NK8) versions. Widget on EP 01 only: the 1-zone version, the one tested, uses EP 01. Short press = On/Off (0006), long press = Move/Stop (0008), all mapped onto the 0006 selector.",
+    "_version": "1.0",
+    "_source": "https://easydomoticz.com/forum/viewtopic.php?t=14862",
+    "Ep": {
+        "01": {
+            "0000": "",
+            "0001": "",
+            "0003": "",
+            "0004": "",
+            "0005": "",
+            "0006": "",
+            "0008": "",
+            "0019": "",
+            "0300": "",
+            "0b05": "",
+            "1000": "",
+            "Type": "SwitchIKEA"
+        },
+        "02": {
+            "0000": "",
+            "0001": "",
+            "0003": "",
+            "0004": "",
+            "0005": "",
+            "0006": "",
+            "0008": "",
+            "0019": "",
+            "0300": "",
+            "0b05": "",
+            "1000": "",
+            "Type": ""
+        },
+        "03": {
+            "0000": "",
+            "0001": "",
+            "0003": "",
+            "0004": "",
+            "0005": "",
+            "0006": "",
+            "0008": "",
+            "0019": "",
+            "0300": "",
+            "0b05": "",
+            "1000": "",
+            "Type": ""
+        },
+        "04": {
+            "0000": "",
+            "0001": "",
+            "0003": "",
+            "0004": "",
+            "0005": "",
+            "0006": "",
+            "0008": "",
+            "0019": "",
+            "0300": "",
+            "0b05": "",
+            "1000": "",
+            "Type": ""
+        }
+    },
+    "Type": "",
+    "ClusterToBind": [ "0001" ],
+    "ConfigureReporting": {
+        "0001": { "Attributes": { "0021": { "DataType": "20", "MinInterval": "0E10", "MaxInterval": "A8C0", "TimeOut": "0000", "Change": "02" } } }
+    },
+    "ReadAttributes": {
+        "0000": [ "0004", "0005", "4000" ],
+        "0001": [ "0020", "0021" ]
+    },
+    "BatteryDevice": 1,
+    "BatteryPercentageConverter": 2,
+    "REMOTE_SCENE_MAPPING_FORCE_CLUSTER_ID": "0006",
+    "REMOTE_SCENE_MAPPING": {
+        "0006": {
+            "00_02": "00",
+            "01_02": "01"
+        },
+        "0008": {
+            "05_02": "02",
+            "01_02": "03",
+            "03_02": "04",
+            "07_02": "04"
+        }
+    },
+    "Param": {}
+}
