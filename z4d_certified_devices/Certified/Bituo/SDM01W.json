@@ -3,7 +3,7 @@
     "_source": "https://easydomoticz.com/forum/viewtopic.php?p=127517#p127517",
     "_documentation": "https://docs.bituo-technik.com/device-api/spm-sdm-zigbee-cluster-reference",
     "_z2m": "https://github.com/Koenkk/zigbee-herdsman-converters/blob/master/src/devices/bituo_technik.ts",
-    "_version": "0.2",
+    "_version": "0.3",
     "Ep": {
         "01": {
             "0000": "",
@@ -28,6 +28,8 @@
                     "0505": { "Name": "RMSVoltage", "DataType": "21", "EvalFunc": "compute_electrical_measurement_conso", "UpdDomoDeviceWithCluster": "0001", "UpdDomoDeviceWithEp": "f1", "ActionList": [ "check_store_value", "upd_domo_device" ] },
                     "0508": { "Name": "RMSCurrent", "DataType": "21", "EvalFunc": "compute_electrical_measurement_conso", "UpdDomoDeviceWithAttribute": "0508", "ActionList": [ "check_store_value", "upd_domo_device" ] },
                     "050b": { "Name": "ActivePower", "DataType": "29", "EvalFunc": "compute_electrical_measurement_conso", "UpdDomoDeviceWithEp": "f1", "ActionList": [ "check_store_value", "upd_domo_device" ] },
+                    "050e": { "Name": "ReactivePower", "DataType": "29", "ActionList": [ "check_store_value" ] },
+                    "050f": { "Name": "ApparentPower", "DataType": "21", "ActionList": [ "check_store_value" ] },
                     "0510": { "Name": "PowerFactor", "DataType": "28", "UpdDomoDeviceWithCluster": "PWFactor", "UpdDomoDeviceWithEp": "f1", "ActionList": [ "check_store_value", "upd_domo_device" ] },
 
                     "0905": { "Name": "RMSVoltagePhB", "DataType": "21", "EvalFunc": "compute_electrical_measurement_conso", "UpdDomoDeviceWithCluster": "0001", "UpdDomoDeviceWithEp": "f2", "ActionList": [ "check_store_value", "upd_domo_device" ] },
@@ -64,9 +66,7 @@
                   "0905", "0908", "090b", "090e", "090f", "0910",
                   "0a05", "0a08", "0a0b", "0a0e", "0a0f", "0a10" ]
     },
-    "Param": {
-        "ActivePowerDivisor": 1,
-        "InstantPowerCluster": "0b04",
-        "InstantPowerAttribute": "0304"
-    }
+    "ActivePowerDivisor": 1,
+    "InstantPowerCluster": "0b04",
+    "InstantPowerAttribute": "0304"
 }
