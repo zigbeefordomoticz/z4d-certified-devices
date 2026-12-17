@@ -25,7 +25,7 @@
             },
             "0b04": {
                 "Attributes": {
-                    "0508": { "Name": "RMSCurrent", "DataType": "21", "ActionList": [ "check_store_value", "store_specif_attribute", "upd_domo_device" ] },
+                    "0508": { "Name": "RMSCurrent", "DataType": "21", "EvalFunc": "compute_electrical_measurement_conso", "UpdDomoDeviceWithAttribute": "0508", "ActionList": [ "check_store_value", "store_specif_attribute", "upd_domo_device" ] },
                     "0304": { "Name": "Total Active Power", "DataType": "2b", "ActionList": [ "check_store_value", "store_specif_attribute" ] }
                 }
             },
