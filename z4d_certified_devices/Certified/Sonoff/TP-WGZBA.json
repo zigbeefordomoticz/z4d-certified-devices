@@ -1,0 +1,55 @@
+{
+    "_description": "Zigbee thermostat panel (heating only: Off / Auto / Heat)",
+    "_source": "https://github.com/zigbeefordomoticz/z4d-certified-devices/issues/201",
+    "_blakadder": "https://zigbee.blakadder.com/Sonoff_TP-WGZBA.html",
+    "_comment": "Cluster list from the reporter's device (issue #201, z4d-zdevice-raw.json, firmware of 2026-11). Standard thermostat 0x0201 (ControlSequenceOfOperation 001b = 2, heating only) plus the eWeLink cluster fc11 (attribute ids and types as in zigbee-herdsman-converters TP-WGZBA). HeatingSwitch (Off/Heat on 001c) instead of ThermoMode: Domoticz drives the setpoint, the device's own weekly schedule (Auto) is not offered, and the generic ThermoMode report mapping showed Heat as Cool up to plugin 9.1.011. SONOFF_TPWGZBA_* Params need Domoticz-Zigbee #2381 (older plugins ignore them): relay / dry contact 0 = normally open, 1 = normally closed (fc11 6028); calibration in °C, -10..10 (0201 0010); radar 0/1 (fc11 6035); radar sensitivity 0 low / 1 medium / 2 high (fc11 6020). Radar defaults are a guess, no factory value upstream. The plugin re-applies every Param at each start: change them from Domoticz, not on the panel.",
+    "_version": "1.0",
+    "Ep": {
+        "01": {
+            "0000": "",
+            "0003": "",
+            "0004": "",
+            "0005": "",
+            "000a": "",
+            "0019": "",
+            "0201": "",
+            "0402": "",
+            "0b05": "",
+            "fc57": "",
+            "fc11": { "Attributes": {
+                "0000": { "Enabled": true, "Name": "ChildLock", "DataType": "10", "ActionList": [ "check_store_value"] },
+                "6000": { "Enabled": true, "Name": "OpenWindow", "DataType": "10", "ActionList": [ "check_store_value"] },
+                "6002": { "Enabled": true, "Name": "FrostProtectionTemp", "DataType": "29", "ActionList": [ "check_store_value"] },
+                "6031": { "Enabled": true, "Name": "NtcTemperature", "DataType": "29", "ActionList": [ "check_store_value"] } }},
+            "Type": "Temp/ThermoSetpoint/HeatingSwitch/HeatingStatus"
+        },
+        "f2": {
+            "0021": "",
+            "Type": ""
+        }
+    },
+    "Type": "",
+    "ClusterToBind": [ "0201" ],
+    "ConfigureReporting": {
+        "0201": { "Attributes": {
+            "0000": { "DataType": "29", "MinInterval": "003C", "MaxInterval": "0E10", "TimeOut": "0000", "Change": "0032" },
+            "0012": { "DataType": "29", "MinInterval": "0001", "MaxInterval": "0E10", "TimeOut": "0000", "Change": "000A" },
+            "001c": { "DataType": "30", "MinInterval": "0001", "MaxInterval": "0E10", "TimeOut": "0000", "Change": "01" },
+            "0029": { "DataType": "19", "MinInterval": "0001", "MaxInterval": "0E10", "TimeOut": "0000", "Change": "0001" }}
+        }
+    },
+    "ReadAttributes": {
+        "0000": [ "0000", "0001", "0004", "0005", "0006", "0007", "4000" ],
+        "0201": [ "0000", "0010", "0012", "0015", "0016", "001b", "001c", "0029" ],
+        "fc11": [ "0000", "6000", "6002", "6031" ]
+    },
+    "Param": {
+        "SonOffTRVChildLock": 0,
+        "SonOffTRVWindowDectection": 0,
+        "SONOFF_TPWGZBA_RELAY_OUTPUT": 0,
+        "SONOFF_TPWGZBA_DRY_CONTACT_OUTPUT": 0,
+        "SONOFF_TPWGZBA_TEMP_CALIBRATION": 0,
+        "SONOFF_TPWGZBA_RADAR": 1,
+        "SONOFF_TPWGZBA_RADAR_SENSITIVITY": 1
+    }
+}
