@@ -1,0 +1,37 @@
+{
+    "_description": "Wireless Door/Window Sensor (2nd generation)",
+    "_blakadder": "",
+    "_comment": "Sonoff Contact sensor with tamper. https://github.com/zigbeefordomoticz/z4d-certified-devices/issues/221",
+    "_version": "1.0",
+    "Ep": {
+        "01": {
+            "0000": "",
+            "0001": "",
+            "0003": "",
+            "0019": "",
+            "0020": "",
+            "0500": "",
+            "fc57": "",
+            "fc11": {
+                "Attributes": {
+                    "2000": { "Enabled": true, "Name": "Tamper", "DataType": "20", "UpdDomoDeviceWithCluster": "0009", "DomoDeviceFormat": "str_2digits", "ActionList": [ "check_store_value", "upd_domo_device" ] }
+                }
+            },
+            "Type": "Voltage/Door/Tamper"
+        }
+    },
+    "Type": "",
+    "ClusterToBind": [ "0001", "fc11" ],
+    "ConfigureReporting": {
+        "0001": { "Attributes": { "0021": { "Change": "02", "DataType": "20", "MaxInterval": "06cc", "MinInterval": "0654", "TimeOut": "0000" } } }
+    },
+    "ReadAttributes": {
+        "0000": [ "0000", "0001", "0004", "0005", "0007" ],
+        "0001": [ "0020", "0021" ],
+        "0500": [ "0000", "0001", "0002" ],
+        "fc11": [ "2000" ]
+    },
+    "DisableTamper": true,
+    "BatteryDevice": 1,
+    "BatteryPercentageConverter": 2
+}
