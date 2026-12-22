@@ -2,7 +2,7 @@
     "_comment": "Tuya one gang Line only",
     "_version": "1.0",
     "Identifier": [
-        [ "TS0012", "_TZ3000_hhiodade" ]
+        [ "TS0011", "_TZ3000_hhiodade" ]
     ],
     "Ep": {
         "01": {
