@@ -1,0 +1,40 @@
+{
+    "_description": "MINI Duo dual-channel relay",
+    "_blakadder": "",
+    "_comment": "SONOFF MINI Duo (MINI-ZB2GS) dual-channel smart switch, one Switch per endpoint. The binding table holds 10 entries: bind 0006 only, binding every cluster fills it before 02/0006 (status 8c)",
+    "_version": "1.0",
+    "_source": "https://github.com/zigbeefordomoticz/z4d-certified-devices/issues/226",
+    "Ep": {
+        "01": {
+            "0000": "",
+            "0003": "",
+            "0004": "",
+            "0005": "",
+            "0006": "",
+            "0b05": "",
+            "fc57": "",
+            "fc11": "",
+            "0019": "",
+            "Type": "Switch"
+        },
+        "02": {
+            "0000": "",
+            "0003": "",
+            "0006": "",
+            "fc11": "",
+            "Type": "Switch"
+        }
+    },
+    "Type": "",
+    "ClusterToBind": [ "0006" ],
+    "ConfigureReporting": {
+        "0006": { "Attributes": { "0000": { "DataType": "10", "MinInterval": "0001", "MaxInterval": "012c", "TimeOut": "0000", "Change": "01" } } }
+    },
+    "ReadAttributes": {
+        "0000": [ "0000", "0003", "0004", "0005", "0006", "0007", "4000" ],
+        "0006": [ "0000", "4003" ],
+        "0019": [],
+        "fc11": [ "0001", "0012", "0014", "0015", "0016", "0019" ]
+    },
+    "Param": {}
+}
