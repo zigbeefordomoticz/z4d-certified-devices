@@ -1,0 +1,88 @@
+{
+    "_description": "UseeLink SM-0306E-2W power strip, 4 sockets + USB",
+    "_comment": "EP 01-04 sockets, EP 05 USB (upstream TS011F_5)",
+    "_version": "1.0",
+    "Identifier": [
+        [
+            "TS011F",
+            "_TZ3000_cfnprab5"
+        ]
+    ],
+    "Ep": {
+        "01": {
+            "0000": "",
+            "0004": "",
+            "0005": "",
+            "0006": "",
+            "000a": "",
+            "0019": "",
+            "Type": "Plug"
+        },
+        "02": {
+            "0000": "",
+            "0004": "",
+            "0005": "",
+            "0006": "",
+            "Type": "Plug"
+        },
+        "03": {
+            "0000": "",
+            "0004": "",
+            "0005": "",
+            "0006": "",
+            "Type": "Plug"
+        },
+        "04": {
+            "0000": "",
+            "0004": "",
+            "0005": "",
+            "0006": "",
+            "Type": "Plug"
+        },
+        "05": {
+            "0000": "",
+            "0004": "",
+            "0005": "",
+            "0006": "",
+            "Type": "Plug"
+        }
+    },
+    "Type": "",
+    "ClusterToBind": [
+        "0006",
+        "0019"
+    ],
+    "ConfigureReporting": {
+        "0006": {
+            "Attributes": {
+                "0000": {
+                    "DataType": "10",
+                    "MinInterval": "0001",
+                    "MaxInterval": "012C",
+                    "TimeOut": "0000",
+                    "Change": "01"
+                }
+            }
+        }
+    },
+    "ReadAttributes": {
+        "0000": [
+            "0004",
+            "0000",
+            "0001",
+            "0005",
+            "0007",
+            "fffe"
+        ],
+        "0006": [
+            "0000",
+            "8001",
+            "8002"
+        ],
+        "0019": []
+    },
+    "PowerOnOffStateAttribute8002": true,
+    "Param": {
+        "PowerOnAfterOffOn": 2
+    }
+}
