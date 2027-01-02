@@ -1,0 +1,33 @@
+{
+    "_description": "MINI Dry dry-contact relay",
+    "_blakadder": "",
+    "_comment": "SONOFF MINI Dry (MINI-ZBD) dry-contact relay, AC/DC supply. Same device family as ZBMINIR2. No power, energy or voltage measurement",
+    "_version": "1.0",
+    "_source": "https://github.com/Koenkk/zigbee-herdsman-converters/pull/11763",
+    "Ep": {
+        "01": {
+            "0000": "",
+            "0003": "",
+            "0004": "",
+            "0005": "",
+            "0006": "",
+            "0b05": "",
+            "fc57": "",
+            "fc11": "",
+            "0019": "",
+            "Type": "Switch"
+        }
+    },
+    "Type": "",
+    "ClusterToBind": [ "0006" ],
+    "ConfigureReporting": {
+        "0006": { "Attributes": { "0000": { "DataType": "10", "MinInterval": "0001", "MaxInterval": "012c", "TimeOut": "0000", "Change": "01" } } }
+    },
+    "ReadAttributes": {
+        "0000": [ "0000", "0003", "0004", "0005", "0006", "0007", "4000" ],
+        "0006": [ "0000", "4003" ],
+        "0019": [],
+        "fc11": [ "0001", "0012", "0014", "0015", "0016", "0017" ]
+    },
+    "Param": {}
+}
